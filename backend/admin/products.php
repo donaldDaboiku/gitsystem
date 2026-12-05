@@ -56,7 +56,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_POST['delete_id'])) {
 
     if (empty($name) || $category_id <= 0 || ($price < 0) || (!$is_external_app && $price <= 0)) {
         $error = 'Name, category, and a valid price are required.';
-    } else {
+    } elseif (!empty($_FILES['logo_file']['name'])) {
+        $uploadedLogo = uploadImage($_FILES['logo_file'], 'logos');
+        if (!$uploadedLogo['success']) {
+            $error = $uploadedLogo['message'];
+        } else {
+            $logo_url = $uploadedLogo['url'];
+        }
+    }
+    if ($error === '') {
         try {
             if ($id) {
                 $stmt = $pdo->prepare("
@@ -246,8 +254,13 @@ require __DIR__ . '/includes/header.php';
             </div>
             <div class="form-row">
                 <div class="form-group">
-                    <label for="logo_url">Logo image URL (optional)</label>
-                    <input type="url" id="logo_url" name="logo_url" placeholder="https://…/icon.png" value="<?= htmlspecialchars($editProduct['logo_url'] ?? '') ?>">
+                    <label for="logo_file">Logo image</label>
+                    <input type="file" id="logo_file" name="logo_file" accept="image/jpeg,image/png,image/webp,image/gif">
+                    <small style="color: var(--text-muted);">Upload a logo and its address is saved below. Or paste a URL.</small>
+                    <?php if (!empty($editProduct['logo_url'])): ?>
+                        <img src="<?= htmlspecialchars($editProduct['logo_url']) ?>" alt="" style="display:block;margin-top:0.5rem;max-height:48px;">
+                    <?php endif; ?>
+                    <input type="url" id="logo_url" name="logo_url" placeholder="https://…/icon.png" value="<?= htmlspecialchars($editProduct['logo_url'] ?? '') ?>" style="margin-top:0.5rem;">
                 </div>
                 <div class="form-group">
                     <label for="brand_color">Brand color</label>
