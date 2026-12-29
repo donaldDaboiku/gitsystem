@@ -19,6 +19,14 @@ function frontend_h(string $value): string {
     return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
 }
 
+/** Ribbon on the logo from 20 December through 2 January, Lagos time. */
+function christmas_season(?DateTimeInterface $when = null): bool {
+    $when ??= new DateTimeImmutable('now');
+    $month = (int)$when->format('n');
+    $day = (int)$when->format('j');
+    return ($month === 12 && $day >= 20) || ($month === 1 && $day <= 2);
+}
+
 /**
  * Resolve built asset path from manifest (fallback to source file).
  */

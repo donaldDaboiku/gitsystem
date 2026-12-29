@@ -1,7 +1,15 @@
 <footer>
     <div class="footer-content">
         <div class="footer-section">
-            <img src="/frontend/assets/gitsystem-wordmark.png" alt="GITSYSTEM" class="logo-img footer-logo" width="180" height="36">
+            <span class="logo-season">
+                <?php if (christmas_season()): ?>
+                    <img src="/frontend/assets/gitsystem-logo-gpit.png" alt="" class="logo-img footer-logo" width="69" height="36">
+                    <?php require __DIR__ . '/xmas-ribbon.php'; ?>
+                    <img src="/frontend/assets/gitsystem-logo-system.png" alt="GPITSYSTEM" class="logo-img footer-logo" width="85" height="36">
+                <?php else: ?>
+                    <img src="/frontend/assets/gitsystem-wordmark.png" alt="GPITSYSTEM" class="logo-img footer-logo" width="105" height="36">
+                <?php endif; ?>
+            </span>
             <p><span data-setting="site_name">GITSYSTEM</span> — Greenpasture Integrated Technology. Your trusted partner for IT solutions, training, and consultation.</p>
         </div>
         <div class="footer-section">
