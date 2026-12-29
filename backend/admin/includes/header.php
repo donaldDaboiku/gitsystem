@@ -1,10 +1,6 @@
 <?php
 require_once dirname(__DIR__, 2) . '/config.php';
-require_once dirname(__DIR__, 2) . '/content_store.php';
 requireLogin();
-if (isset($pdo) && $pdo instanceof PDO) {
-    brand_rename_legacy($pdo);
-}
 
 if (!defined('CSP_NONCE')) {
     define('CSP_NONCE', base64_encode(random_bytes(16)));

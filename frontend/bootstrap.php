@@ -3,9 +3,16 @@
  * Frontend bootstrap — loads config for SITE_URL and asset helpers.
  */
 require_once __DIR__ . '/../backend/config.php';
-require_once __DIR__ . '/../backend/content_store.php';
-if (isset($pdo) && $pdo instanceof PDO) {
-    brand_rename_legacy($pdo);
+$contentStore = __DIR__ . '/../backend/content_store.php';
+if (is_readable($contentStore)) {
+    require_once $contentStore;
+}
+if (isset($pdo) && $pdo instanceof PDO && function_exists('brand_rename_legacy')) {
+    try {
+        brand_rename_legacy($pdo);
+    } catch (Throwable $e) {
+        // Keep public pages up if the stored brand rename fails.
+    }
 }
 send_security_headers();
 

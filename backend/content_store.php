@@ -91,7 +91,8 @@ function content_ensure(PDO $pdo): void {
     brand_rename_legacy($pdo);
 }
 
-function brand_rename_text(string $value): string {
+function brand_rename_text(?string $value): string {
+    $value = (string)$value;
     $value = str_replace(
         ['GITSYSTEMNG', 'GITSYSTEM', 'GITSystem', 'GITsystem', 'GIT Academy'],
         ['GPITSYSTEMNG', 'GPITSYSTEM', 'GPITSystem', 'GPITsystem', 'GPIT Academy'],
@@ -101,6 +102,11 @@ function brand_rename_text(string $value): string {
 }
 
 function brand_rename_legacy(PDO $pdo): void {
+    $marker = __DIR__ . '/.brand-gpit-renamed';
+    if (is_file($marker)) {
+        return;
+    }
+
     try {
         $name = $pdo->query("SELECT setting_value FROM settings WHERE setting_key = 'site_name'")->fetchColumn();
         if (is_string($name) && $name !== '') {
@@ -110,20 +116,19 @@ function brand_rename_legacy(PDO $pdo): void {
                 $stmt->execute([$next]);
             }
         }
-    } catch (PDOException $e) {
-    }
 
-    try {
         $rows = $pdo->query('SELECT page_key, title, description FROM page_seo')->fetchAll();
         $stmt = $pdo->prepare('UPDATE page_seo SET title = ?, description = ? WHERE page_key = ?');
         foreach ($rows as $row) {
-            $title = brand_rename_text($row['title']);
-            $description = brand_rename_text($row['description']);
-            if ($title !== $row['title'] || $description !== $row['description']) {
+            $title = brand_rename_text($row['title'] ?? '');
+            $description = brand_rename_text($row['description'] ?? '');
+            if ($title !== ($row['title'] ?? '') || $description !== ($row['description'] ?? '')) {
                 $stmt->execute([$title, $description, $row['page_key']]);
             }
         }
-    } catch (PDOException $e) {
+
+        file_put_contents($marker, "1\n");
+    } catch (Throwable $e) {
     }
 }
 
