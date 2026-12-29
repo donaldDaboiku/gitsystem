@@ -10,7 +10,7 @@
                     <img src="/frontend/assets/gitsystem-wordmark.png" alt="GPITSYSTEM" class="logo-img footer-logo" width="105" height="36">
                 <?php endif; ?>
             </span>
-            <p><span data-setting="site_name">GITSYSTEM</span> — Greenpasture Integrated Technology. Your trusted partner for IT solutions, training, and consultation.</p>
+            <p><span data-setting="site_name">GPITSYSTEM</span> — Greenpasture Integrated Technology. Your trusted partner for IT solutions, training, and consultation.</p>
         </div>
         <div class="footer-section">
             <h3>Quick Links</h3>
@@ -45,6 +45,6 @@
         </div>
     </div>
     <div class="footer-bottom">
-        <p>&copy; <span id="currentYear"></span> <span data-setting="site_name">GITSYSTEM</span> — Greenpasture Integrated Technology. All rights reserved.</p>
+        <p>&copy; <span id="currentYear"></span> <span data-setting="site_name">GPITSYSTEM</span> — Greenpasture Integrated Technology. All rights reserved.</p>
     </div>
 </footer>

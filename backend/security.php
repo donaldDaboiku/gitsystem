@@ -166,7 +166,7 @@ function notify_inquiry_email(PDO $pdo, array $inquiry): bool {
     $productId = $inquiry['product_id'] ?? null;
 
     $subject = 'New website inquiry from ' . $name;
-    $body = "New inquiry received via GITSYSTEM website\n\n"
+    $body = "New inquiry received via GPITSYSTEM website\n\n"
         . "Name: {$name}\n"
         . "Email: {$email}\n"
         . "Phone: {$phone}\n"
@@ -199,7 +199,7 @@ function notify_inquiry_email(PDO $pdo, array $inquiry): bool {
                 $mail->SMTPSecure = PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS;
             }
             $mail->CharSet = 'UTF-8';
-            $mail->setFrom($from, 'GITSYSTEM');
+            $mail->setFrom($from, 'GPITSYSTEM');
             $mail->addAddress($to);
             $mail->addReplyTo($email, $name);
             $mail->Subject = $subject;
@@ -214,9 +214,9 @@ function notify_inquiry_email(PDO $pdo, array $inquiry): bool {
     }
 
     $headers = [
-        'From: GITSYSTEM <' . $from . '>',
+        'From: GPITSYSTEM <' . $from . '>',
         'Reply-To: ' . $email,
-        'X-Mailer: GITSYSTEM',
+        'X-Mailer: GPITSYSTEM',
         'Content-Type: text/plain; charset=UTF-8',
     ];
 

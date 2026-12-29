@@ -1,6 +1,6 @@
 <?php
 /**
- * Dynamic sitemap for GITSYSTEM
+ * Dynamic sitemap for GPITSYSTEM
  * Replace SITE_URL via backend config when live.
  */
 require_once __DIR__ . '/backend/config.php';

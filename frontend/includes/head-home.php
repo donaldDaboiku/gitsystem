@@ -3,7 +3,7 @@
 $canonical = frontend_url();
 $ogImage = frontend_url('assets/gitsystem-logo.png');
 $homeSeo = seo_public($pdo, 'home');
-$metaTitle = $homeSeo['title'] ?? 'GITSYSTEM - Greenpasture Integrated Technology';
+$metaTitle = $homeSeo['title'] ?? 'GPITSYSTEM - Greenpasture Integrated Technology';
 $metaDesc = $homeSeo['description'] ?? 'Professional IT solutions, hardware/software services, networking, tech academy, and consultation in Nigeria. Your trusted technology partner.';
 ?>
     <meta charset="UTF-8">
@@ -13,7 +13,7 @@ $metaDesc = $homeSeo['description'] ?? 'Professional IT solutions, hardware/soft
     <link rel="icon" href="/frontend/assets/gitsystem-icon.png" type="image/png">
     <link rel="canonical" href="<?= frontend_h($canonical) ?>">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="GITSYSTEM">
+    <meta property="og:site_name" content="GPITSYSTEM">
     <meta property="og:title" content="<?= frontend_h($metaTitle) ?>">
     <meta property="og:description" content="<?= frontend_h($metaDesc) ?>">
     <meta property="og:url" content="<?= frontend_h($canonical) ?>">

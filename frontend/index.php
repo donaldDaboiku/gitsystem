@@ -29,7 +29,7 @@ $navCurrent = 'home';
             <div class="hero-text">
                 <p class="hero-eyebrow">GreenPasture Integrated Tech System</p>
                 <h1>Building Smarter Businesses Through Technology.</h1>
-                <p class="hero-lead">GITSystem supplies hardware, builds software, installs networks, and trains teams. One company for the technology a business runs on.</p>
+                <p class="hero-lead">GPITSystem supplies hardware, builds software, installs networks, and trains teams. One company for the technology a business runs on.</p>
                 <div class="cta-buttons">
                     <a href="/software" class="btn btn-primary">Explore Our Solutions</a>
                     <a href="/contact" class="btn btn-secondary">Talk to Our Team</a>
@@ -65,7 +65,7 @@ $navCurrent = 'home';
     <section class="why" id="why">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">Why GITSystem</span>
+                <span class="section-tag">Why GPITSystem</span>
                 <h2>Technology support in one place</h2>
                 <p>Software, hardware, networks, and training, handled by the same team.</p>
             </div>
@@ -218,7 +218,7 @@ $navCurrent = 'home';
     <section class="academy" id="academy">
         <div class="academy-content">
             <div class="academy-info">
-                <h2><span class="gradient-text">GITSYSTEMNG Academy</span></h2>
+                <h2><span class="gradient-text">GPITSYSTEMNG Academy</span></h2>
                 <p>Transform your career with industry-leading tech training programs. Our expert instructors provide hands-on learning experiences that prepare you for real-world challenges.</p>
                 
                 <ul class="courses-list">
@@ -230,7 +230,7 @@ $navCurrent = 'home';
                     <li><strong>Cloud Computing</strong> - AWS, Azure & Google Cloud</li>
                 </ul>
                 
-                <a href="/academy" class="btn btn-primary">GIT Academy</a>
+                <a href="/academy" class="btn btn-primary">GPIT Academy</a>
             </div>
             
             <div class="academy-features">
@@ -353,7 +353,7 @@ $navCurrent = 'home';
         <div class="container">
             <h2>Talk to our team</h2>
             <p>Send a consultation request. We reply using the phone and email saved in site settings.</p>
-            <a href="/contact" class="btn btn-primary">Contact GITSystem</a>
+            <a href="/contact" class="btn btn-primary">Contact GPITSystem</a>
         </div>
     </section>
 

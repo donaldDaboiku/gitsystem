@@ -93,7 +93,7 @@ require __DIR__ . '/includes/header.php';
         <div class="form-row">
             <div class="form-group">
                 <label for="site_name">Site / Business Name</label>
-                <input type="text" id="site_name" name="site_name" value="<?= setting('site_name', $settings, 'GITSYSTEM') ?>">
+                <input type="text" id="site_name" name="site_name" value="<?= setting('site_name', $settings, 'GPITSYSTEM') ?>">
             </div>
             <div class="form-group">
                 <label for="site_email">Email Address</label>

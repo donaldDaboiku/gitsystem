@@ -2,21 +2,21 @@
     "style.css": {
         "file": "style.a68df5d5ce.css",
         "hash": "a68df5d5ce",
-        "built": "2026-12-23T16:22:42+00:00"
+        "built": "2026-12-29T10:54:52+00:00"
     },
     "shared.js": {
         "file": "shared.c1898cd1fb.js",
         "hash": "c1898cd1fb",
-        "built": "2026-12-23T16:22:42+00:00"
+        "built": "2026-12-29T10:54:52+00:00"
     },
     "app.js": {
         "file": "app.415cfe7409.js",
         "hash": "415cfe7409",
-        "built": "2026-12-23T16:22:42+00:00"
+        "built": "2026-12-29T10:54:52+00:00"
     },
     "product.js": {
-        "file": "product.433e9626ad.js",
-        "hash": "433e9626ad",
-        "built": "2026-12-23T16:22:42+00:00"
+        "file": "product.44e03ae87e.js",
+        "hash": "44e03ae87e",
+        "built": "2026-12-29T10:54:52+00:00"
     }
 }

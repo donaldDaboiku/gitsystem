@@ -1,6 +1,6 @@
 {
     "name": "gitsystem/backend",
-    "description": "GITSYSTEM backend dependencies",
+    "description": "GPITSYSTEM backend dependencies",
     "require": {
         "php": ">=8.1",
         "phpmailer/phpmailer": "^6.9"

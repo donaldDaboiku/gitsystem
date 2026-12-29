@@ -37,7 +37,7 @@ $navCurrent = 'products';
     </div>
 
     <footer class="product-footer-mini">
-        <p>&copy; <span id="currentYear"></span> GITSYSTEM — <a href="/">Back to home</a></p>
+        <p>&copy; <span id="currentYear"></span> GPITSYSTEM — <a href="/">Back to home</a></p>
     </footer>
 
     <button class="scroll-top" id="scrollTop">↑</button>

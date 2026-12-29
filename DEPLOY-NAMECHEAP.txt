@@ -1,4 +1,4 @@
-# Namecheap production checklist for GITSYSTEM
+# Namecheap production checklist for GPITSYSTEM
 # Domain: gitsystemng.com
 # Live DB name: gitsrcgt_gitsystemng
 # If site shows 503 → see FIX-503-NAMECHEAP.txt (set real DB_USER/DB_PASS on server)

@@ -1,4 +1,4 @@
--- GITSYSTEMNG Database Schema
+-- GPITSYSTEMNG Database Schema
 -- Run this SQL in your MySQL database via phpMyAdmin or command line
 --
 -- IMPORTANT: Select the target database in phpMyAdmin BEFORE importing
@@ -142,7 +142,7 @@ CREATE TABLE IF NOT EXISTS settings (
 
 -- Insert default settings
 INSERT INTO settings (setting_key, setting_value, setting_type, description) VALUES
-('site_name', 'GITSYSTEM', 'text', 'Website name'),
+('site_name', 'GPITSYSTEM', 'text', 'Website name'),
 ('site_email', 'info@gitsystemng.com', 'email', 'Contact email'),
 ('site_phone', '+234 XXX XXX XXXX', 'text', 'Contact phone'),
 ('site_address', 'Lagos, Nigeria', 'text', 'Business address'),

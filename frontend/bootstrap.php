@@ -4,6 +4,9 @@
  */
 require_once __DIR__ . '/../backend/config.php';
 require_once __DIR__ . '/../backend/content_store.php';
+if (isset($pdo) && $pdo instanceof PDO) {
+    brand_rename_legacy($pdo);
+}
 send_security_headers();
 
 function frontend_url(string $path = ''): string {

@@ -42,14 +42,14 @@ function content_defaults(string $kind): array {
 
 function seo_defaults(): array {
     return [
-        'home' => ['GITSYSTEM - Greenpasture Integrated Technology', 'Professional IT solutions, hardware/software services, networking, tech academy, and consultation in Nigeria. Your trusted technology partner.'],
+        'home' => ['GPITSYSTEM - Greenpasture Integrated Technology', 'Professional IT solutions, hardware/software services, networking, tech academy, and consultation in Nigeria. Your trusted technology partner.'],
         'about' => ['About', 'GreenPasture Integrated Tech System supplies hardware, builds software, installs networks, and trains teams.'],
         'services' => ['Services', 'Hardware, repairs, software, business automation, networking, consultancy, installation, and technology support.'],
-        'products' => ['Products', 'Browse GITSystem products. Each item has details, pricing, and an enquiry button.'],
-        'software' => ['Software', 'Software products published from the GITSystem catalog, plus TailorMate.'],
-        'academy' => ['GIT Academy', 'Training programmes from GITSystem. Enrol by sending an enquiry.'],
-        'projects' => ['Projects', 'The kinds of technology work GITSystem does. Individual project write-ups are not published yet.'],
-        'contact' => ['Contact', 'Contact GITSystem for a consultation or an enrolment enquiry.'],
+        'products' => ['Products', 'Browse GPITSystem products. Each item has details, pricing, and an enquiry button.'],
+        'software' => ['Software', 'Software products published from the GPITSystem catalog, plus TailorMate.'],
+        'academy' => ['GPIT Academy', 'Training programmes from GPITSystem. Enrol by sending an enquiry.'],
+        'projects' => ['Projects', 'The kinds of technology work GPITSystem does. Individual project write-ups are not published yet.'],
+        'contact' => ['Contact', 'Contact GPITSystem for a consultation or an enrolment enquiry.'],
     ];
 }
 
@@ -86,6 +86,44 @@ function content_ensure(PDO $pdo): void {
         foreach (seo_defaults() as $key => [$title, $description]) {
             $stmt->execute([$key, $title, $description]);
         }
+    }
+
+    brand_rename_legacy($pdo);
+}
+
+function brand_rename_text(string $value): string {
+    $value = str_replace(
+        ['GITSYSTEMNG', 'GITSYSTEM', 'GITSystem', 'GITsystem', 'GIT Academy'],
+        ['GPITSYSTEMNG', 'GPITSYSTEM', 'GPITSystem', 'GPITsystem', 'GPIT Academy'],
+        $value
+    );
+    return preg_replace('/^gitsystemng$/i', 'gpitsystemng', $value) ?? $value;
+}
+
+function brand_rename_legacy(PDO $pdo): void {
+    try {
+        $name = $pdo->query("SELECT setting_value FROM settings WHERE setting_key = 'site_name'")->fetchColumn();
+        if (is_string($name) && $name !== '') {
+            $next = brand_rename_text($name);
+            if ($next !== $name) {
+                $stmt = $pdo->prepare("UPDATE settings SET setting_value = ? WHERE setting_key = 'site_name'");
+                $stmt->execute([$next]);
+            }
+        }
+    } catch (PDOException $e) {
+    }
+
+    try {
+        $rows = $pdo->query('SELECT page_key, title, description FROM page_seo')->fetchAll();
+        $stmt = $pdo->prepare('UPDATE page_seo SET title = ?, description = ? WHERE page_key = ?');
+        foreach ($rows as $row) {
+            $title = brand_rename_text($row['title']);
+            $description = brand_rename_text($row['description']);
+            if ($title !== $row['title'] || $description !== $row['description']) {
+                $stmt->execute([$title, $description, $row['page_key']]);
+            }
+        }
+    } catch (PDOException $e) {
     }
 }
 

@@ -1,5 +1,9 @@
 <?php
 require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/../content_store.php';
+if (isset($pdo) && $pdo instanceof PDO) {
+    brand_rename_legacy($pdo);
+}
 if (!defined('CSP_NONCE')) {
     define('CSP_NONCE', base64_encode(random_bytes(16)));
 }
@@ -53,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>Admin Login - GITSYSTEM</title>
+    <title>Admin Login - GPITSYSTEM</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
@@ -62,7 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
     <div class="login-page">
         <div class="login-box">
-            <h1>GITSYSTEM</h1>
+            <h1>GPITSYSTEM</h1>
             <p>Admin Panel Login</p>
             <?php if ($error): ?>
                 <div class="alert alert-error"><?= htmlspecialchars($error) ?></div>

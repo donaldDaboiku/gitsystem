@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/bootstrap.php';
-$pageTitle = 'GIT Academy';
-$pageDescription = 'Training programmes from GITSystem. Enrol by sending an enquiry.';
+$pageTitle = 'GPIT Academy';
+$pageDescription = 'Training programmes from GPITSystem. Enrol by sending an enquiry.';
 $navCurrent = 'academy';
 $seoKey = 'academy';
 require __DIR__ . '/includes/page-start.php';
@@ -9,7 +9,7 @@ require __DIR__ . '/includes/page-start.php';
     <section class="academy">
         <div class="academy-content">
             <div class="academy-info">
-                <h2>GITSystem Academy</h2>
+                <h2>GPITSystem Academy</h2>
                 <p>Training programmes you can ask about. Enrolment is an enquiry, not an online checkout.</p>
                 <ul class="courses-list">
                     <?php foreach (content_or_default($pdo, 'course') as $item): ?>

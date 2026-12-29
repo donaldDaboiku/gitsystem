@@ -1,6 +1,6 @@
 <?php
 /** Inner page head. Set $pageTitle and $pageDescription before including. Requires bootstrap.php. */
-$pageTitle = $pageTitle ?? 'GITSYSTEM';
+$pageTitle = $pageTitle ?? 'GPITSYSTEM';
 $pageDescription = $pageDescription ?? 'GreenPasture Integrated Tech System.';
 if (!empty($seoKey)) {
     $seo = seo_public($pdo, (string)$seoKey);
@@ -13,7 +13,7 @@ $canonical = rtrim(SITE_URL, '/') . strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
 ?>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= frontend_h($pageTitle) ?> — GITSYSTEM</title>
+    <title><?= frontend_h($pageTitle) ?> — GPITSYSTEM</title>
     <meta name="description" content="<?= frontend_h($pageDescription) ?>">
     <link rel="icon" href="/frontend/assets/gitsystem-icon.png" type="image/png">
     <link rel="canonical" href="<?= frontend_h($canonical) ?>">

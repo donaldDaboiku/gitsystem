@@ -1,4 +1,4 @@
-# GITSYSTEM root — security headers + HTTPS (skip .test / localhost for Laragon)
+# GPITSYSTEM root — security headers + HTTPS (skip .test / localhost for Laragon)
 
 <IfModule mod_headers.c>
     Header always set X-Content-Type-Options "nosniff"

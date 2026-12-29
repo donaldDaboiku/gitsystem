@@ -1,4 +1,4 @@
-# GITSYSTEMNG - Complete Installation Guide
+# GPITSYSTEMNG - Complete Installation Guide
 
 ## Frontend asset build (CSS/JS minify + cache bust)
 
@@ -329,7 +329,7 @@ When adding products in admin:
 
 ## 📱 Contact & Support
 
-For issues with GITSYSTEMNG:
+For issues with GPITSYSTEMNG:
 - Email: info@gitsystemng.com
 - Update contact details in Settings page (when you create it)
 
@@ -352,7 +352,7 @@ Optional features you can add:
 ## 📄 File Structure
 
 ```
-GITSYSTEMNG/
+GPITSYSTEMNG/
 ├── README.md (this file)
 ├── database.sql
 ├── config.php
@@ -375,7 +375,7 @@ GITSYSTEMNG/
 
 ## 🎉 You're All Set!
 
-Your GITSYSTEMNG website is now ready to go live. Start adding your products, updating content, and growing your business!
+Your GPITSYSTEMNG website is now ready to go live. Start adding your products, updating content, and growing your business!
 
 **Remember:**
 - Change default admin password

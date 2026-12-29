@@ -123,7 +123,7 @@ function renderProductPage(product) {
         .split(/\n+/).filter(Boolean)
         .map(p => `<p>${escapeHtml(p)}</p>`).join('');
 
-    document.title = `${product.name} — GITSYSTEMNG`;
+    document.title = `${product.name} — GPITSYSTEMNG`;
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.content = product.short_description || product.name;
 
@@ -166,7 +166,7 @@ function renderProductPage(product) {
         <section class="product-banner">
             <div class="banner-inner">
                 <h2>Built for Nigerian businesses</h2>
-                <p>Scalable, secure, and supported by the GITSYSTEMNG team from deployment to daily operations.</p>
+                <p>Scalable, secure, and supported by the GPITSYSTEMNG team from deployment to daily operations.</p>
             </div>
         </section>` : ''}
 
