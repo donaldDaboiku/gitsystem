@@ -949,6 +949,10 @@
             background: var(--accent);
             color: white;
         }
+
+        .product-badge.live {
+            color: white;
+        }
         
         .product-image {
             width: 100%;

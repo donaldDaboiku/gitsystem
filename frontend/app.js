@@ -12,7 +12,9 @@ function isProductLive(product) {
 
 function buildProductCard(product) {
     const slug = product.slug || `product-${product.id}`;
-    const badgeClass = product.badge?.toLowerCase() === 'sale' ? 'sale' : '';
+    const badge = (product.badge || '').toLowerCase();
+    const badgeClass = badge === 'sale' || badge === 'live' ? badge : '';
+    const externalBadgeClass = badge === 'live' ? ' live' : '';
     const badgeHtml = product.badge
         ? `<div class="product-badge ${badgeClass}">${escapeHtml(product.badge)}</div>`
         : '';
@@ -30,7 +32,7 @@ function buildProductCard(product) {
             return `
             <article class="product-card product-card-external is-upcoming" data-category="${escapeHtml(product.category)}" style="--app-brand:${escapeHtml(color)}">
                 <div class="product-card-link">
-                    <div class="product-badge" style="background:${escapeHtml(color)}">${escapeHtml(product.badge || 'Soon')}</div>
+                    <div class="product-badge${externalBadgeClass}" style="background:${escapeHtml(color)}">${escapeHtml(product.badge || 'Soon')}</div>
                     <div class="product-image product-image-external">
                         <div class="external-card-visual external-card-visual-empty"><span>${escapeHtml(product.name.charAt(0))}</span></div>
                     </div>
@@ -54,8 +56,8 @@ function buildProductCard(product) {
             ? `<div class="external-card-visual"><img src="${escapeHtml(links.logo)}" alt="${escapeHtml(product.name)}" class="external-app-logo" loading="lazy"></div>`
             : `<div class="external-card-visual external-card-visual-empty"><span>${escapeHtml(product.name.charAt(0))}</span></div>`;
         const liveBadge = product.badge
-            ? `<div class="product-badge" style="background:${escapeHtml(color)}">${escapeHtml(product.badge)}</div>`
-            : `<div class="product-badge" style="background:${escapeHtml(color)}">Live</div>`;
+            ? `<div class="product-badge${externalBadgeClass}" style="background:${escapeHtml(color)}">${escapeHtml(product.badge)}</div>`
+            : `<div class="product-badge live" style="background:${escapeHtml(color)}">Live</div>`;
 
         const upcoming = isProductLive(product) ? '' : ' is-upcoming';
         return `
